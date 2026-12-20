@@ -1,7 +1,7 @@
-# IggyBench
+# IggyBench · NVIDIA GB300 LLM benchmarks with vLLM
 
-Open-weight LLMs served with vLLM on one NVIDIA DGX Station GB300, measured per use case: how many people one
-machine can serve under a latency target, how good the answers are, and what a million tokens costs.
+How many chat requests can one NVIDIA DGX Station GB300 handle before responses slow down? I measured throughput and latency with vLLM, then compared answer quality, energy use and cost per million output tokens across workloads.
+
 Measured on 20–22 October 2026.
 
 I had the machine for three days. In that window I ran seven language models (eight configurations) and eleven
