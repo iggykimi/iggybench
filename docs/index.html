@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IggyBench | NVIDIA GB300 LLM inference benchmarks</title>
+<meta name="description" content="Compare chat capacity, single-user token speed, email classification accuracy, GPU power and cost per million tokens on one DGX Station GB300.">
+<link rel="canonical" href="https://iggykimi.github.io/iggybench/">
+<link rel="alternate" hreflang="en" href="https://iggykimi.github.io/iggybench/">
+<link rel="alternate" hreflang="x-default" href="https://iggykimi.github.io/iggybench/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IggyBench | NVIDIA GB300 LLM inference benchmarks">
+<meta property="og:description" content="Compare chat capacity, single-user token speed, email classification accuracy, GPU power and cost per million tokens on one DGX Station GB300.">
+<meta property="og:url" content="https://iggykimi.github.io/iggybench/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IggyBench | NVIDIA GB300 LLM inference benchmarks", "description": "Compare chat capacity, single-user token speed, email classification accuracy, GPU power and cost per million tokens on one DGX Station GB300.", "url": "https://iggykimi.github.io/iggybench/", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="./site.css">
+<script defer src="./site.js"></script>
+</head>
+<body>
+<header><b>IggyBench</b><nav><a href="https://github.com/iggykimi/iggybench">GitHub</a></nav></header>
+<main>
+<section class="intro">
+<h1>One GB300, eight configurations</h1>
+<p>Compare open-weight models on a single NVIDIA DGX Station GB300. Choose a workload to see where each model reached its limit.</p></section>
+<section class="lab"><div class="row" id="metrics"><button data-key="chat" aria-pressed="true">Chat capacity</button><button data-key="speed">Single-user speed</button><button data-key="quality">Email accuracy</button><button data-key="full">Cost</button><button data-key="power">GPU power</button></div>
+<div class="row config"><h2 id="heading">Requests per second</h2>
+<label id="scenario" hidden>Cost model <select id="price"><option value="full">€140k · 24/7</option><option value="office">€140k · 176 h/month</option><option value="low">€90k · 24/7</option></select></label></div>
+<p id="context">Highest tested chat rate below the latency limits.</p>
+<div id="chart" aria-live="polite"></div>
+<p class="note">† Wider gaps between tested rates. A missing measurement is shown as a dash. Select a model to highlight its result.</p></section>
+<section><h2>Where chat stopped meeting the target</h2>
+<p>1,024 input tokens and 512 output tokens. At the 95th percentile, the first token had to arrive within 2 seconds and each subsequent token within 50 ms.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Last pass<br>req/s</th><th>First fail<br>req/s</th><th>Solo<br>tok/s</th><th>24/7<br>€/M out</th></tr></thead><tbody><tr><th scope="row">gpt-oss-120b</th><td>18</td><td>20</td><td>381</td><td>€0.18</td></tr><tr><th scope="row">Qwen3.8-27B</th><td>9</td><td>10</td><td>112</td><td>€0.36</td></tr><tr><th scope="row">Qwen3.8-Flash-Next</th><td>6</td><td>7</td><td>305</td><td>€0.53</td></tr><tr><th scope="row">DeepSeek V4 Flash</th><td>4</td><td>5</td><td>167</td><td>€0.82</td></tr><tr><th scope="row">GLM-5.3-Flash</th><td>5</td><td>6</td><td>145</td><td>€0.68</td></tr><tr><th scope="row">Qwen3.8-27B + DFlash2 †</th><td>4</td><td>8</td><td>306</td><td>€0.80</td></tr><tr><th scope="row">Recursive Flint †</th><td>8</td><td>12</td><td>190</td><td>€0.40</td></tr><tr><th scope="row">Nemotron 3.5 Super VL †</th><td>2</td><td>4</td><td>206</td><td>€1.59</td></tr></tbody></table></div></section>
+<section><h2>Read the measurements</h2>
+<p>Tests ran on one demo machine. Model size, quantization and serving software varied. Recursive Flint ran on SGLang. The cost estimates assign the full machine price to output tokens over three years, plus GPU electricity at €0.15/kWh. They exclude staff, cooling and idle costs outside the modeled hours.</p>
+<div class="row"><a href="https://github.com/iggykimi/iggybench/blob/main/REPORT.md">Full report</a><a href="https://github.com/iggykimi/iggybench/tree/main/results">Source tables</a><a href="https://github.com/iggykimi/iggybench/blob/main/docs/cost-model.md">Cost calculation</a><a href="https://github.com/iggykimi/iggybench/releases/latest">Raw runs</a></div></section>
+</main>
+<footer><a href="https://iggykimi.github.io/">Ignacio Montero Gil</a><a href="https://github.com/iggykimi/iggybench/issues">Report an issue</a></footer>
+</body></html>

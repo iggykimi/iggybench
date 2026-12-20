@@ -1,5 +1,7 @@
 # IggyBench
 
+**[Compare models in the browser](https://iggykimi.github.io/iggybench/)**
+
 Open-weight LLMs served with vLLM on one NVIDIA DGX Station GB300, measured per use case: how many people one
 machine can serve under a latency target, how good the answers are, and what a million tokens costs.
 Measured on 20–22 October 2026.
@@ -196,3 +198,5 @@ files, and the checks are in the scripts.
 
 Code is MIT ([`LICENSE`](LICENSE)). Data, tables and figures are CC BY 4.0 ([`LICENSE-DATA`](LICENSE-DATA)). To cite
 this work, use [`CITATION.cff`](CITATION.cff) or the "Cite this repository" button.
+
+Refresh the interactive comparison from the CSV tables with `python analysis/web.py`.
